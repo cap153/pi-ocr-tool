@@ -5,7 +5,7 @@ OCR tool for non-vision Pi models. Extracts text from images and PDFs via the fr
 ## Install
 
 ```bash
-pi install github:cap153/pi-ocr-tool
+pi install git:github.com/cap153/pi-ocr-tool
 ```
 
 Or add to `~/.pi/agent/settings.json`:

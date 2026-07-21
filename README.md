@@ -16,7 +16,7 @@ Or add to `~/.pi/agent/settings.json`:
 }
 ```
 
-Restart pi. Non-vision models will automatically use the `ocr` tool when they encounter images.
+Restart pi.
 
 ## Usage
 
@@ -24,7 +24,7 @@ Send an image (`@screenshot.png`) or ask about visual content — the model call
 
 ## How it works
 
-- The `ocr` tool sends your file to [MinerU](https://mineru.net) free API (≤10MB, no key needed)
+- The `ocr` tool sends your file to the [MinerU](https://mineru.net) free API (≤10MB, no key needed)
 - MinerU returns extracted text as Markdown
 - Results >2000 chars are written to a temp file
 
@@ -32,3 +32,12 @@ Send an image (`@screenshot.png`) or ask about visual content — the model call
 
 - Node.js 18+ (built-in `fetch`)
 - Internet access to `mineru.net`
+
+## License
+
+MIT
+
+## Acknowledgments
+
+- [pi-ocr](https://github.com/astronautJack/pi-ocr) — original Pi OCR extension that inspired this tool
+- [MinerU](https://github.com/opendatalab/MinerU) — free OCR API backend

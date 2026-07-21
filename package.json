@@ -1,0 +1,10 @@
+{
+  "name": "pi-ocr-tool",
+  "version": "1.0.0",
+  "description": "OCR tool for non-vision Pi models. Extracts text from images and PDFs via the free MinerU API.",
+  "keywords": ["pi", "pi-extension", "ocr", "image-to-text", "mineru"],
+  "license": "MIT",
+  "pi": {
+    "extensions": ["./extensions"]
+  }
+}

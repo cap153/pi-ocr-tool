@@ -1,37 +1,18 @@
 # pi-ocr-tool
 
-OCR tool for non-vision Pi models. Extracts text from images and PDFs via the free MinerU cloud API — no API key, no dependencies.
+OCR tool for non-vision Pi models. Extracts text from images via local Tesseract.
 
-## Install
+## Prerequisites
 
-```bash
-pi install git:github.com/cap153/pi-ocr-tool
-```
+Install Tesseract: [https://tesseract-ocr.github.io/tessdoc/Installation.html](https://tesseract-ocr.github.io/tessdoc/Installation.html)
 
-Or add to `~/.pi/agent/settings.json`:
-
-```json
-{
-  "packages": ["git:github.com/cap153/pi-ocr-tool"]
-}
-```
-
-Restart pi.
+Make sure to include the `chi_sim` (Simplified Chinese) and `eng` language packs.
 
 ## Usage
 
-Send an image (`@screenshot.png`) or ask about visual content — the model calls `ocr` to extract text. Works with PNG, JPG, WEBP, BMP, TIFF, and PDF.
+Send an image (`@screenshot.png`) — the model calls `ocr` and returns extracted text.
 
-## How it works
-
-- The `ocr` tool sends your file to the [MinerU](https://mineru.net) free API (≤10MB, no key needed)
-- MinerU returns extracted text as Markdown
-- Results >2000 chars are written to a temp file
-
-## Requirements
-
-- Node.js 18+ (built-in `fetch`)
-- Internet access to `mineru.net`
+> To change OCR languages, edit `extensions/index.ts` and modify the `-l` parameter in the `tesseractOcr` function (e.g., `-l eng+fra` for English and French).
 
 ## License
 
@@ -39,5 +20,4 @@ MIT
 
 ## Acknowledgments
 
-- [pi-ocr](https://github.com/astronautJack/pi-ocr) — original Pi OCR extension that inspired this tool
-- [MinerU](https://github.com/opendatalab/MinerU) — free OCR API backend
+- [Tesseract](https://github.com/tesseract-ocr/tesseract) — local OCR engine
